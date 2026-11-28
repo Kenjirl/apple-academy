@@ -9,7 +9,7 @@ date: 2026-05
 phase: Apple Developer Academy · Challenge 3
 team: Team of 6
 role: Story engine - data model, story view & flow, dialog, choices, endings, Chapter 1 script
-platform: iPhone & iPad · iOS 26.2+ · landscape
+platform: iPhone · iOS 26.2+ · landscape
 accent: "#B2D94B"
 accentOnLight: "#43781F"
 accentOnDark: "#9FD46A"
@@ -41,7 +41,7 @@ links:
 
 ## Overview
 
-KidSense is a picture-book style game for young children about **personal boundaries and consent**. Kids choose a character, follow a story set at school, make decisions at key moments, and learn from the outcome through a mini-game, a short lesson and a quiz. Version 1 is a native SwiftUI app for iPhone and iPad, played in landscape.
+KidSense is a picture-book style game for young children about **personal boundaries and consent**. Kids choose a character, follow a story set at school, make decisions at key moments, and learn from the outcome through a mini-game, a short lesson and a quiz. Version 1 is a native SwiftUI app for iPhone, played in landscape.
 
 ## My role
 
@@ -50,7 +50,6 @@ KidSense was built by a team of six. I built the **story engine**:
 - The data model for stories - scenes, assets, dialog, choices, endings and checkpoints.
 - `StoryView` and its navigation flow, the dialog bubbles, the choice sheet and the ending cards.
 - Character animation (Lottie plus SwiftUI keyframes) and the character data.
-- The script for Chapter 1.
 
 ## Key features
 
@@ -73,10 +72,11 @@ Stories are **data, not code**. A `StoryModel` holds a list of scenes; each scen
 
 ## Limitations
 
-- Only Chapter 1 is playable; Chapter 2 is a placeholder.
-- Sound effects are prepared but turned off, and stars are not shown to the player yet.
+- Very text heavy for kids. 
+- No sound yet. 
+- Only Chapter 1 is playable.
 - Some layouts use fixed values, so a few screens fit some devices better than others.
 
 ## Can be next
 
-More chapters, voice narration for kids who can't read well yet, sound effects turned back on, and stars shown as a reward. The team continued the idea as KidSense v2, a remake in Godot 4 (Challenge 7), which will have its own site.
+More chapters, voice narration for kids who can't read well yet, and sound effects. The team continued the idea as KidSense v2, a remake in Godot 4 (Challenge 7), now on its own site: <a href="https://kidsense-website.pages.dev" target="_blank" rel="noopener">kidsense-website.pages.dev</a>.

@@ -12,8 +12,8 @@ accent: "#B2D94B"
 accentOnLight: "#43781F"
 accentOnDark: "#9FD46A"
 stack: [Godot 4, GDScript]
-externalNote: Own site coming soon
+externalUrl: https://kidsense-website.pages.dev
 continues: kidsense
 ---
 
-KidSense v2 rebuilds [KidSense](../kidsense/) in Godot 4. It will have its own site.
+KidSense v2 rebuilds [KidSense](../kidsense/) in Godot 4. See it on its own site: <a href="https://kidsense-website.pages.dev" target="_blank" rel="noopener">kidsense-website.pages.dev</a>.

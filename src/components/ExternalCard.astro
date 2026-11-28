@@ -21,7 +21,7 @@ const url = d.externalUrl;
     <AppIcon src={d.icon} title={d.title} size={48} />
     <div class="min-w-[55%] flex-1">
       <Heading class="text-lg font-bold leading-tight tracking-tight">
-        {url ? <a href={url} class="after:absolute after:inset-0 after:content-['']">{d.title}</a> : d.title}
+        {url ? <a href={url} target="_blank" rel="noopener" class="after:absolute after:inset-0 after:content-['']">{d.title}</a> : d.title}
       </Heading>
       <p class="text-xs text-muted">{d.phase.replace('Apple Developer Academy · ', '')} · <time datetime={d.date}>{d.period}</time> · {d.team}</p>
     </div>
