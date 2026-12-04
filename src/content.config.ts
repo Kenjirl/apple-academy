@@ -22,6 +22,8 @@ const projects = defineCollection({
         tagline: z.string(),
         kind: z.enum(['ios-app', 'ios-app+backend', 'game', 'external']),
         featured: z.boolean().default(false),
+        // Built outside the Academy (own section on the home page)
+        outside: z.boolean().default(false),
         order: z.number().int(),
         period: z.string(),
         // Sort key for "More projects" (newest first), e.g. 2026-09

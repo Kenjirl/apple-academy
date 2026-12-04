@@ -26,16 +26,20 @@ export async function getProjects() {
   const newestFirst = (a: Project, b: Project) =>
     b.data.date.localeCompare(a.data.date) || a.data.order - b.data.order;
 
-  const apps = all.filter((p) => p.data.kind !== 'external');
+  const apps = all.filter((p) => p.data.kind !== 'external' && !p.data.outside);
+  const outside = all.filter((p) => p.data.outside).sort(newestFirst);
   return {
     all,
     /** Every project with its own case study, in reading order (featured first). */
     caseStudies: [
       ...apps.filter((p) => p.data.featured).sort(byOrder),
       ...apps.filter((p) => !p.data.featured).sort(newestFirst),
+      ...outside,
     ],
     featured: apps.filter((p) => p.data.featured).sort(byOrder),
     more: apps.filter((p) => !p.data.featured).sort(newestFirst),
+    /** Projects built outside the Academy. */
+    outside,
     external: all.filter((p) => p.data.kind === 'external').sort(byOrder),
   };
 }
@@ -52,10 +56,10 @@ export const isSolo = (p: Project) => p.data.team.toLowerCase() === 'solo';
 const GROUPS: Record<string, string[]> = {
   'Swift & SwiftUI': [
     'SwiftUI', 'Observation', 'Combine', 'Swift Charts', 'TimelineView', 'Layout protocol',
-    'AppStorage', 'UserDefaults', 'UIKit',
+    'AppStorage', 'UserDefaults', 'UIKit', 'Swift Testing',
   ],
   'Apple frameworks': [
-    'Core ML', 'Vision', 'AVFoundation', 'PhotosUI', 'Core Location', 'MapKit', 'WeatherKit',
+    'Core ML', 'Vision', 'VisionKit', 'AVFoundation', 'PhotosUI', 'Core Location', 'MapKit', 'WeatherKit',
     'Foundation Models', 'Translation',
   ],
   'System & services': [

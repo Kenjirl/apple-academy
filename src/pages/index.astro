@@ -7,7 +7,7 @@ import ExternalCard from '../components/ExternalCard.astro';
 import { absoluteUrl, accentStyle, baseGraph, getProfile, getProjects, isSolo, projectUrl, toolbox } from '../lib/site';
 
 const profile = await getProfile();
-const { caseStudies, featured, more, external, all } = await getProjects();
+const { caseStudies, featured, more, outside, external, all } = await getProjects();
 const groups = toolbox(all);
 const solo = caseStudies.filter(isSolo).length;
 const withBackend = caseStudies.filter((p) => p.data.kind === 'ios-app+backend').length;
@@ -102,6 +102,21 @@ const jsonLd = {
     </div>
   </section>
 
+  <!-- Outside the Academy -->
+  {
+    outside.length > 0 && (
+      <section class="mx-auto mt-20 max-w-6xl px-4 sm:px-6" aria-labelledby="outside-title">
+        <div class="mb-6">
+          <h2 id="outside-title" class="font-display text-2xl font-bold tracking-tight sm:text-3xl">Outside the Academy</h2>
+          <p class="mt-1 text-muted">Personal projects built on my own time, not for the program.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {outside.map((p) => <ProjectCard project={p} />)}
+        </div>
+      </section>
+    )
+  }
+
   <!-- Other work -->
   {
     external.length > 0 && (
@@ -141,8 +156,9 @@ const jsonLd = {
         <h2 id="about-title" class="font-display text-2xl font-bold tracking-tight sm:text-3xl">About</h2>
         <div class="mt-4 space-y-4 leading-relaxed text-muted">
           <p>
-            I'm {profile.name}, a learner at Apple Developer Academy in 2026. Every project here was built during the
+            I'm {profile.name}, a learner at Apple Developer Academy in 2026. Most projects here were built during the
             program: in the Academy's challenges, some on my own and some in teams, plus a couple of personal projects on the side.
+            The ones under "Outside the Academy" I made on my own time.
           </p>
           <p>
             Most of them are iOS apps in SwiftUI. Where an app needed a server, I wrote that too: a FastAPI service
